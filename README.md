@@ -1,37 +1,48 @@
-# ⚡ Energy Trading DApp
+# Energy Trading DApp
 
-## 📌 Overview
-This project is a decentralized energy trading system built using Ethereum blockchain. It allows users to:
-- Add balance (ETH)
-- Add energy (seller)
-- Buy energy from another user
+## Overview
+A decentralized peer-to-peer energy trading system built on the Ethereum blockchain. Users can deposit ETH balances, list surplus energy units as sellers, and purchase energy directly from other participants via smart contracts.
 
-## 🛠 Tech Stack
-- Solidity
-- Hardhat
-- React.js
-- Ethers.js
-- MetaMask
+## Tech Stack
+- **Smart Contracts & Local Node:** Solidity (0.8.28), Hardhat
+- **Frontend:** React.js, Ethers.js
+- **Wallet Integration:** MetaMask
 
-## ⚙️ Features
-- Smart contract for energy trading
-- Real-time UI updates
-- Wallet integration
-- Buyer-seller interaction
+## Features
+- **Energy Listing & Purchasing:** Smart contract (`EnergyTrading.sol`) manages seller listings, pricing, and automated ETH-for-energy settlement.
+- **Account Balance Management:** Deposit ETH and track real-time balances on-chain.
+- **Wallet & Real-Time UI:** Connect MetaMask to interact with local Hardhat accounts and view live state updates in React.
 
-## 🚀 How to Run
+## Project Structure
+```text
+energy-blockchain/
+├── contracts/
+│   └── EnergyTrading.sol       # Core peer-to-peer energy trading smart contract
+├── scripts/
+│   ├── deploy.js               # Hardhat deployment script
+│   └── interact.js             # CLI script for testing contract interactions
+├── energy-frontend/            # React + Ethers.js web interface
+│   └── src/
+│       ├── App.js              # Main DApp UI and MetaMask wallet integration
+│       └── EnergyTrading.json  # Compiled contract ABI
+└── hardhat.config.js           # Hardhat configuration (Solidity 0.8.28)
+```
 
-### Backend (Hardhat)
-npx hardhat node  
-npx hardhat run scripts/deploy.js --network localhost  
+## How to Run
 
-### Frontend
-cd energy-frontend  
-npm install  
-npm start  
+### 1. Start Local Blockchain & Deploy Contract
+```bash
+npm install
+npx hardhat node
+```
+In a second terminal, deploy the smart contract to the local network:
+```bash
+npx hardhat run scripts/deploy.js --network localhost
+```
 
-## 📷 Screenshots
-(Add your UI screenshots here)
-
-## 🔗 GitHub
-https://github.com/RAKSHITHA9990/energy-trading-dapp
+### 2. Start the Frontend
+```bash
+cd energy-frontend
+npm install
+npm start
+```
